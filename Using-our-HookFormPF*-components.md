@@ -11,7 +11,7 @@ For an example you can look at the [proxy-form](https://github.com/konveyor/tack
 
 - Call `useForm` ([see react-hook-form docs](https://react-hook-form.com/api/useform)) and pass it your interface as a type param ([example](https://github.com/konveyor/tackle2-ui/blob/8e7e1b9/client/src/app/pages/proxies/proxy-form.tsx#L68-L96)). Pass it an object with defaultValues, `resolver: yupResolver(yourSchemaHere)`, and `mode: "onChange"` (this will make it revalidate when any field changes, as opposed to requiring manual imperative validation. we need it for the way we render errors).
 
-  - `useForm` returns an object with a bunch of stuff. We usually destructure it in-place like you see here. Important things you'll need to pull out include `control`, probably `formState` if you need to block some buttons based on validation, `getValues` and `setValue` if you need to get/set anything manually (might not be necessary). Probably `watch`.
+  - `useForm` returns an object with a bunch of stuff. We usually destructure it in-place like you see here. Important things you'll need to pull out include `control`, `handleSubmit`, probably `formState` if you need to block some buttons based on validation, `getValues` and `setValue` if you need to get/set anything manually (might not be necessary), probably `watch`.
 
   - Below there you see `const values = getValues();`... I think we actually want `const values = watch();` but as long as you're using at least one field via our controller components below I think it auto-watches the form values anyway. (react-hook-form has some perf optimizations we are disabling here because they don't fit great with PatternFly. we just want a full re-render when any value changes. they are over-optimizations IMO anyway).
 
