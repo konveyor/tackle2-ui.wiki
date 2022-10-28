@@ -1,3 +1,5 @@
+We have a set of components in tackle2-ui that abstract away some of the boilerplate required to properly render field labels and validation state when using [react-hook-form](https://react-hook-form.com/) with [PatternFly](https://www.patternfly.org/). Here are some basic steps you'll need to follow when implementing a new form using these components.
+
 For an example you can look at the [proxy-form](https://github.com/konveyor/tackle2-ui/blob/0fd9009/client/src/app/pages/proxies/proxy-form.tsx) (in the UI under admin view -> Proxy) or the [identity-form](https://github.com/konveyor/tackle2-ui/blob/0fd9009/client/src/app/pages/identities/components/identity-form/identity-form.tsx) (in the UI under admin view -> Credentials -> Create new). Important pieces:
 
 - Create a TypeScript interface for all your form value keys/types ([example](https://github.com/konveyor/tackle2-ui/blob/0fd9009/client/src/app/pages/proxies/proxy-form.tsx#L34-L46))
